@@ -1,0 +1,6 @@
+{
+  "romantic": ["Strawberry Daiquiri", "Bellini"],
+  "party": ["Long Island Iced Tea", "Margarita"],
+  "casual": ["Mojito", "Aperol Spritz"],
+  "depressed": ["Manhattan", "Old Fashioned"]
+}
