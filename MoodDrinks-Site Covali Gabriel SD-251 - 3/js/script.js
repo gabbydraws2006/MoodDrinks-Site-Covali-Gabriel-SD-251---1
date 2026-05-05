@@ -1,0 +1,89 @@
+document.addEventListener("DOMContentLoaded", function () {
+
+    let titlu = document.querySelector(".brand h1");
+    if (titlu) {
+        titlu.addEventListener("click", function () {
+            this.innerHTML = "MoodDrinks 🍸";
+            this.style.color = "darkred";
+        });
+    }
+
+    let cards = document.querySelectorAll(".card");
+    cards.forEach(function(card) {
+        card.addEventListener("click", function () {
+            cards.forEach(function(c) {
+                c.style.backgroundColor = "white";
+                c.style.transform = "scale(1)";
+            });
+
+            this.style.backgroundColor = "#f0f8ff";
+            this.style.transform = "scale(1.03)";
+            this.style.transition = "0.3s";
+        });
+    });
+
+    let imagini = document.querySelectorAll("img");
+    imagini.forEach(function(img) {
+        img.addEventListener("mouseover", function () {
+            this.style.transform = "scale(1.08)";
+            this.style.transition = "0.3s";
+        });
+
+        img.addEventListener("mouseout", function () {
+            this.style.transform = "scale(1)";
+        });
+    });
+
+    let links = document.querySelectorAll(".nav a");
+    links.forEach(function(link) {
+        link.addEventListener("mouseover", function () {
+            this.style.color = "crimson";
+        });
+
+        link.addEventListener("mouseout", function () {
+            this.style.color = "";
+        });
+    });
+
+    let sectiuni = document.querySelectorAll(".section");
+    sectiuni.forEach(function(sec) {
+        sec.addEventListener("mouseover", function () {
+            this.style.boxShadow = "0 0 10px rgba(0,0,0,0.15)";
+            this.style.transition = "0.3s";
+        });
+
+        sec.addEventListener("mouseout", function () {
+            this.style.boxShadow = "none";
+        });
+    });
+
+});
+
+function proceseaza() {
+    let nume = document.getElementById("nume").value;
+    let mood = document.getElementById("mood").value;
+
+    let mesaj = "";
+
+    if(nume === "" || mood === "") {
+        mesaj = "Completează toate câmpurile!";
+        document.getElementById("raspuns").style.color = "red";
+    } else {
+        if(mood === "Depressed") {
+            mesaj = nume + ", îți recomandăm un Manhattan 🍷";
+        }
+        else if(mood === "Romantic") {
+            mesaj = nume + ", încearcă un Strawberry Daiquiri ❤️";
+        }
+        else if(mood === "Party") {
+            mesaj = nume + ", mergi pe Long Island 🔥";
+        }
+        else if(mood === "Casual") {
+            mesaj = nume + ", un Mojito 🌿 este perfect";
+        }
+
+        document.getElementById("raspuns").style.color = "green";
+    }
+
+    document.getElementById("raspuns").innerHTML = mesaj;
+}
